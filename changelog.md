@@ -1,2 +1,2 @@
-- Fixed menu not checking if stack can place to a slot properly
-- Fixed modded brewing recipe not working
+- Added "All" side mode, one side can insert into every slot and take out finished potions
+- Fixed changing a side not being noticed by pipes and autocrafters already connected to it on NeoForge

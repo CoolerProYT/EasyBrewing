@@ -1,5 +1,8 @@
 package com.coolerpromc.easybrewing.platform.services;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+
 public interface IPlatformHelper {
 
     /**
@@ -23,6 +26,11 @@ public interface IPlatformHelper {
      * @return True if in a development environment, false otherwise.
      */
     boolean isDevelopmentEnvironment();
+
+    /**
+     * Drops item handlers cached for the block, so neighbors see a changed side.
+     */
+    void invalidateCapabilities(Level level, BlockPos pos);
 
     /**
      * Gets the name of the environment type as a string.

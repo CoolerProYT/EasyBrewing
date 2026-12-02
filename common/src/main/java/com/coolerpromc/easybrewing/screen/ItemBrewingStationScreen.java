@@ -114,15 +114,17 @@ public class ItemBrewingStationScreen extends AbstractContainerScreen<ItemBrewin
     private void renderSlotOutline(GuiGraphicsExtractor guiGraphics) {
         for (ChangeCapabilityButton btn : capabilityButtons) {
             if (btn.isHovered()) {
-                Slot slot = this.menu.getSlot(btn.getSlot().slotIndex);
+                for (int slotIndex : btn.getSlot().slotIndexes) {
+                    Slot slot = this.menu.getSlot(slotIndex);
 
-                int baseX = slot.x + leftPos - 1;
-                int baseY = slot.y + topPos - 1;
+                    int baseX = slot.x + leftPos - 1;
+                    int baseY = slot.y + topPos - 1;
 
-                guiGraphics.fill(baseX, baseY, baseX + 18, baseY + 1, btn.getSlot().color);
-                guiGraphics.fill(baseX, baseY + 18 - 1, baseX + 18, baseY + 18, btn.getSlot().color);
-                guiGraphics.fill(baseX, baseY, baseX + 1, baseY + 18, btn.getSlot().color);
-                guiGraphics.fill(baseX + 18 - 1, baseY, baseX + 18, baseY + 18, btn.getSlot().color);
+                    guiGraphics.fill(baseX, baseY, baseX + 18, baseY + 1, btn.getSlot().color);
+                    guiGraphics.fill(baseX, baseY + 18 - 1, baseX + 18, baseY + 18, btn.getSlot().color);
+                    guiGraphics.fill(baseX, baseY, baseX + 1, baseY + 18, btn.getSlot().color);
+                    guiGraphics.fill(baseX + 18 - 1, baseY, baseX + 18, baseY + 18, btn.getSlot().color);
+                }
             }
         }
     }
