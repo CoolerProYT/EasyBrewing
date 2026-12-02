@@ -1,4 +1,6 @@
-<!--@include: ../../guide/automation.md-->
+# Automation
+
+<!--@include: ../../guide/automation.md#shared-->
 
 ## Create's mechanical arm
 

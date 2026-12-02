@@ -3,6 +3,7 @@ package com.coolerpromc.easybrewing.block.entity;
 import com.coolerpromc.easybrewing.CommonClass;
 import com.coolerpromc.easybrewing.compat.cobblemon.CobblemonBottleIngredientCheck;
 import com.coolerpromc.easybrewing.config.CommonConfig;
+import com.coolerpromc.easybrewing.inventory.AllSlotsHandler;
 import com.coolerpromc.easybrewing.inventory.OutputItemStackHandler;
 import com.coolerpromc.easybrewing.inventory.SimpleItemHandler;
 import com.coolerpromc.easybrewing.item.AmountUpgradeItem;
@@ -109,6 +110,8 @@ public class ItemBrewingStationBE extends BlockEntity implements MenuProvider {
             }
         }
     };
+    // Order is insertion priority: blaze powder is also an ingredient, so fuel comes first.
+    private final AllSlotsHandler allSlotsHandler = new AllSlotsHandler(fuelHandler, potionHandler, inputHandler, outputHandler);
     public final SimpleItemHandler upgradeHandler = new SimpleItemHandler(2) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -391,6 +394,7 @@ public class ItemBrewingStationBE extends BlockEntity implements MenuProvider {
             case POTION -> potionHandler;
             case INPUT -> inputHandler;
             case OUTPUT -> outputHandler;
+            case ALL -> allSlotsHandler;
         };
     }
 
@@ -418,6 +422,7 @@ public class ItemBrewingStationBE extends BlockEntity implements MenuProvider {
         capabilityBySide.put(direction, slot);
         setChanged();
         level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+        Services.PLATFORM.invalidateCapabilities(level, getBlockPos());
     }
 
     public Slot getCapabilityBySide(RelativeSide direction) {
@@ -449,17 +454,18 @@ public class ItemBrewingStationBE extends BlockEntity implements MenuProvider {
         FUEL(0xFFdbbd0f, 36),
         POTION(0xFF2c65f5, 37),
         INPUT(0xFF1fff26, 38),
-        OUTPUT(0xFFde5d07, 39);
+        OUTPUT(0xFFde5d07, 39),
+        ALL(0xFFb44cff, 36, 37, 38, 39);
 
         public static final Codec<Slot> CODEC = Codec.STRING.xmap(Slot::valueOf, Slot::name);
         public static final StreamCodec<RegistryFriendlyByteBuf, Slot> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
 
         public final int color;
-        public final int slotIndex;
+        public final int[] slotIndexes;
 
-        Slot(int color, int slotIndex) {
+        Slot(int color, int... slotIndexes) {
             this.color = color;
-            this.slotIndex = slotIndex;
+            this.slotIndexes = slotIndexes;
         }
 
         public Slot next() {

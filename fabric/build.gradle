@@ -3,6 +3,10 @@ plugins {
     id 'net.fabricmc.fabric-loom'
     id "me.modmuss50.mod-publish-plugin"
 }
+repositories {
+    maven { url = 'https://maven.coolerpromc.com/releases/' }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
@@ -13,6 +17,9 @@ dependencies {
 
     compileOnly "mezz.jei:jei-${dependencies_mc_version}-fabric-api:${jei_version}"
 //    runtimeOnly "mezz.jei:jei-${dependencies_mc_version}-fabric:${jei_version}"
+
+    // Dev-only: on the runClient/runServer classpath, never in the jar or POM.
+    localRuntime("com.coolerpromc.mctest:mctest-fabric-26.3:26.3.0.3") { transitive = false }
 }
 
 loom {

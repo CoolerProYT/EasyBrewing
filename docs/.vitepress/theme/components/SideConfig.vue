@@ -1,15 +1,23 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useData } from 'vitepress'
+import { versionOf } from '../version'
 
 // Mirrors ItemBrewingStationBE.Slot and initCapabilityBySide; colors are the outlines drawn in game.
-const SLOTS = [
+const ALL_SLOTS = [
   { id: 'FUEL', name: 'Fuel', color: '#dbbd0f' },
   { id: 'POTION', name: 'Potion', color: '#2c65f5' },
   { id: 'INPUT', name: 'Ingredient', color: '#1fff26' },
   { id: 'OUTPUT', name: 'Output', color: '#de5d07' },
+  { id: 'ALL', name: 'All', color: '#b44cff' },
 ] as const
 
-type SlotId = (typeof SLOTS)[number]['id']
+type SlotId = (typeof ALL_SLOTS)[number]['id']
+
+// Older versions have no side that leads to every slot.
+const { page } = useData()
+const isCurrent = versionOf(page.value.relativePath).key === 'current'
+const SLOTS = ALL_SLOTS.filter((s) => isCurrent || s.id !== 'ALL')
 
 const DEFAULTS: Record<string, SlotId> = {
   TOP: 'FUEL',
