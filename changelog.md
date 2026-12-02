@@ -1,1 +1,2 @@
-- Fixed missing recipe and tags
+- Added "All" side mode, one side can insert into every slot and take out finished potions
+- Fixed changing a side not being noticed by pipes and autocrafters already connected to it on NeoForge

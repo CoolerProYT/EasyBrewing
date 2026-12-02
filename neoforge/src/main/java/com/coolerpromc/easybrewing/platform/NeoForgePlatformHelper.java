@@ -1,6 +1,8 @@
 package com.coolerpromc.easybrewing.platform;
 
 import com.coolerpromc.easybrewing.platform.services.IPlatformHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 
@@ -22,5 +24,10 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     public boolean isDevelopmentEnvironment() {
 
         return !FMLLoader.getCurrent().isProduction();
+    }
+
+    @Override
+    public void invalidateCapabilities(Level level, BlockPos pos) {
+        level.invalidateCapabilities(pos);
     }
 }
