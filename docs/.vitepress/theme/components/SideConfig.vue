@@ -14,7 +14,7 @@ const ALL_SLOTS = [
 
 type SlotId = (typeof ALL_SLOTS)[number]['id']
 
-// Older versions have no side that leads to every slot.
+// Most older versions have no side that leads to every slot.
 const { page } = useData()
 const isCurrent = versionOf(page.value.relativePath).key === 'current'
 const SLOTS = ALL_SLOTS.filter((s) => isCurrent || s.id !== 'ALL')

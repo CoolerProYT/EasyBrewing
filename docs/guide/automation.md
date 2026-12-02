@@ -46,9 +46,13 @@ To brew all the way to, say, Splash Potions of Swiftness, chain stations: the ou
 
 ## One side for every slot
 
+<!-- #region all-slots -->
+
 A side set to **All** leads to every slot at once, so a single hopper, pipe or autocrafter can supply the whole station:
 
 - Items go to the slot they belong in. Blaze powder is both fuel and an ingredient: it fills the fuel slot first, and only goes to the ingredient slot once fuel is full.
 - Only finished potions can be taken out, never the fuel, potions or ingredients waiting to be used.
 
 To autocraft a potion that uses blaze powder as its ingredient, keep the fuel slot full from another side, so the powder from your recipe reaches the ingredient slot.
+
+<!-- #endregion all-slots -->
