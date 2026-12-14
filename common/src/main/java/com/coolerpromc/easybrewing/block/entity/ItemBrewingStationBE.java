@@ -13,6 +13,7 @@ import com.coolerpromc.easybrewing.screen.ItemBrewingStationMenu;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -235,7 +236,7 @@ public class ItemBrewingStationBE extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderGetter.@NotNull Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

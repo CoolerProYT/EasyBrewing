@@ -22,7 +22,7 @@ public class DataGenerators {
 
         event.addProvider(new ModBlockTagProvider(packOutput, lookupProvider));
 
-        event.createReloadableRegistryObjects(
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(
                 new RegistrySetBuilder()
                         .add(Registries.LOOT_TABLE, new ModLootTableProvider())
                         .add(ModRecipeProvider.create())

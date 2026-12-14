@@ -5,7 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -26,8 +26,8 @@ public class ChangeCapabilityButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float v) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("widget/button"), this.getX(), this.getY(), this.getWidth(), this.getHeight());
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("widget/button"), this.getX(), this.getY(), this.getWidth(), this.getHeight());
 
         guiGraphics.fill(this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + 1, slot.color);
         guiGraphics.fill(this.getX(), this.getY() + this.getHeight() - 1, this.getX() + this.getWidth(), this.getY() + this.getHeight(), slot.color);
@@ -38,7 +38,7 @@ public class ChangeCapabilityButton extends Button {
             List<Component> tooltips = new ArrayList<>();
             tooltips.add(Component.translatable("screen.easybrewing.direction_" + direction.name().toLowerCase(Locale.ROOT)));
             tooltips.add(Component.translatable("screen.easybrewing.change_slot").withStyle(ChatFormatting.GRAY));
-            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltips, Optional.empty(), mouseX, mouseY);
+            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltips, Optional.empty(), guiGraphics.mouseX(), guiGraphics.mouseY());
         }
     }
 

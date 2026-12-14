@@ -11,10 +11,9 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
@@ -69,26 +68,26 @@ public class ItemBrewingStationScreen extends AbstractContainerScreen<ItemBrewin
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ITEM_BREWING_STATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
-        this.potionIcon.extractRenderState(this.menu, graphics, a, leftPos, topPos);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, ITEM_BREWING_STATION, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        this.potionIcon.extractRenderState(this.menu, graphics, leftPos, topPos);
 
-        int l = Mth.clamp((18 * this.menu.getFuel() + 20 - 1) / 20, 0, 18);
+        int l = Math.clamp((18 * this.menu.getFuel() + 20 - 1) / 20, 0, 18);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FUEL_LENGTH_SPRITE, 18, 4, 0, 0, leftPos + 16, topPos + 37, l, 4);
+        graphics.blitSprite(GuiPipeline.TEXTURED, FUEL_LENGTH_SPRITE, 18, 4, 0, 0, leftPos + 16, topPos + 37, l, 4);
 
         int progress = this.menu.getProgress();
         int maxProgress = this.menu.getMaxProgress();
 
         int progressHeight = (int) (28f * (1f - (float) progress / maxProgress));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BREW_PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 97, topPos + 16, 9, 28 - progressHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BREW_PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 97, topPos + 16, 9, 28 - progressHeight);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        renderArrowTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        renderArrowTooltip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
         renderSlotOutline(guiGraphics);
     }
 

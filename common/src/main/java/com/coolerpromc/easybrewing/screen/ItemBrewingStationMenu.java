@@ -31,16 +31,16 @@ public class ItemBrewingStationMenu extends AbstractContainerMenu {
         addPlayerHotbar(playerInventory);
 
         SimpleItemHandler fuelHandler = this.blockEntity.fuelHandler;
-        this.addSlot(new MenuSlot(fuelHandler, 0, 17, 17));
+        this.addSlot(new MenuSlot(fuelHandler, 0, 17, 17, Slot.Section.FUEL));
 
         SimpleItemHandler potionHandler = this.blockEntity.potionHandler;
-        this.addSlot(new MenuSlot(potionHandler, 0, 79, 17));
+        this.addSlot(new MenuSlot(potionHandler, 0, 79, 17, Slot.Section.INPUT));
 
         SimpleItemHandler inputHandler = this.blockEntity.inputHandler;
-        this.addSlot(new MenuSlot(inputHandler, 0, 59, 37));
+        this.addSlot(new MenuSlot(inputHandler, 0, 59, 37, Slot.Section.SECOND_INPUT));
 
         // Output slot - no placing items
-        this.addSlot(new MenuSlot(this.blockEntity.outputHandler, 0, 79, 57) {
+        this.addSlot(new MenuSlot(this.blockEntity.outputHandler, 0, 79, 57, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -48,8 +48,8 @@ public class ItemBrewingStationMenu extends AbstractContainerMenu {
         });
 
         SimpleItemHandler upgradeHandler = this.blockEntity.upgradeHandler;
-        this.addSlot(new MenuSlot(upgradeHandler, 0, 154, 6));
-        this.addSlot(new MenuSlot(upgradeHandler, 1, 154, 24));
+        this.addSlot(new MenuSlot(upgradeHandler, 0, 154, 6, Slot.Section.CONTAINER));
+        this.addSlot(new MenuSlot(upgradeHandler, 1, 154, 24, Slot.Section.CONTAINER));
 
         addDataSlots(data);
     }
@@ -99,14 +99,14 @@ public class ItemBrewingStationMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

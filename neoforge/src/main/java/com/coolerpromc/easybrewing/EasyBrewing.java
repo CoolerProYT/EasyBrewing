@@ -14,22 +14,20 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 
-import java.util.function.Consumer;
-
 @Mod(Constants.MODID)
 public class EasyBrewing {
     public EasyBrewing(IEventBus modEventBus, ModContainer modContainer) {
         NeoForgeRegistryHelper.register(modEventBus);
         CommonClass.init();
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, NeoForgeCommonConfig.CONFIG_SPEC);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, NeoForgeCommonConfig.CONFIG_SPEC, Constants.MODID + "-common.toml");
 
         modEventBus.addListener(this::onModifyDefaultComponents);
     }
 
     @SubscribeEvent
     public void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
-        Consumer<DataComponentMap.Builder> consumer = builder -> builder.set(DataComponents.MAX_STACK_SIZE, CommonConfig.potionStackSize);
+        ModifyDefaultComponentsEvent.Initializer consumer = (builder, registries, item) -> builder.set(DataComponents.MAX_STACK_SIZE, CommonConfig.potionStackSize);
         event.modify(Items.LINGERING_POTION, consumer);
         event.modify(Items.POTION, consumer);
         event.modify(Items.SPLASH_POTION, consumer);
